@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ვალენტინი მაროსთვის ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fff0f5; /* ნაზი ვარდისფერი ფონი */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+        #container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #d63031;
+            font-size: 26px;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        #yesBtn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 100;
+        }
+        #noBtn {
+            background-color: #ced4da;
+            color: #444;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .heart-particle {
+            position: absolute;
+            color: #ff4757;
+            pointer-events: none;
+            animation: floatUp 1.5s ease-out forwards;
+            z-index: 5;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-150px) scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="container">
+    <img src="შენი_პირველი_გიფის_ლინკი_აქ" id="mainGif">
+    
+    <h1 id="question">იქნები ჩემი ვალენტინი მარო? ❤️</h1>
+
+    <div class="buttons" id="btnGroup">
+        <button id="yesBtn" onclick="celebrate()">კი</button>
+        <button id="noBtn" onclick="handleNo()">არა</button>
+    </div>
+</div>
+
+<script>
+    let noCount = 0;
+    const noTexts = [
+        "არა", 
+        "დარწმუნებული ხარ ბა? 🥺", 
+        "ბუბი დაფიქრდი... 🧐", 
+        "ბოლო ცდაა იცოდე! ⚠️"
+    ];
+    let yesFontSize = 18;
+
+    function handleNo() {
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        
+        // გულების ეფექტი დაჭერისას
+        spawnHearts(noBtn);
+
+        noCount++;
+
+        // ტექსტის შეცვლა (ბოლო ცდამდე)
+        if (noCount < noTexts.length) {
+            noBtn.innerText = noTexts[noCount];
+        } else {
+            noBtn.style.display = 'none'; // ბოლო ცდის მერე ქრება
+        }
+
+        // "კი" ღილაკის დადიდება
+        yesFontSize += 15;
+        yesBtn.style.fontSize = yesFontSize + "px";
+        yesBtn.style.padding = (yesFontSize / 1.5) + "px " + (yesFontSize * 1.5) + "px";
+    }
+
+    function spawnHearts(element) {
+        for (let i = 0; i < 6; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤️';
+            heart.style.left = (element.getBoundingClientRect().left + Math.random() * 50) + 'px';
+            heart.style.top = (element.getBoundingClientRect().top) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1500);
+        }
+    }
+
+    function celebrate() {
+        const question = document.getElementById('question');
+        const btnGroup = document.getElementById('btnGroup');
+        const mainGif = document.getElementById('mainGif');
+
+        question.innerHTML = "ვიცოდი რო დამთანხმდებოდი ცხოვრებავ! 🥰🌹";
+        btnGroup.style.display = 'none';
+        
+        // აქ შეგიძლია შეცვალო GIF ბედნიერი ვერსიით
+        mainGif.src = "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2o0eHB6eXQ0eHB6eXQ0eHB6eXQ0eHB6eXQ0eHB6eXQ0eHB6eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l41lH4ADRtAYnGsLe/giphy.gif";
+
+        // კონფეტის წვიმა
+        confetti({
+            particleCount: 200,
+            spread: 80,
+            origin: { y: 0.6 },
+            colors: ['#ff4757', '#ffffff', '#ff6b81']
+        });
+    }
+</script>
+
+</body>
